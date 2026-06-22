@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>雷石·雷客全产品对比平台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="grid-bg" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="#hero" aria-label="雷石雷客产品对比平台">
+        <span class="brand-mark">L</span>
+        <span>
+          <strong>雷石·雷客</strong>
+          <small>Product Intelligence</small>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href="#features" data-open-panel="advisor">AI 推荐</a>
+        <a href="#features" data-open-panel="compare">产品对比</a>
+        <a href="#features" data-open-panel="solutions">方案对比</a>
+        <a href="#features" data-open-panel="admin">管理员</a>
+      </nav>
+      <button class="icon-button menu-trigger" id="menuTrigger" aria-label="打开菜单">
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <div class="fullscreen-menu" id="fullscreenMenu" aria-hidden="true">
+      <button class="icon-button close-menu" id="closeMenu" aria-label="关闭菜单">×</button>
+      <a href="#features" data-open-panel="advisor">AI 智能推荐</a>
+      <a href="#features" data-open-panel="compare">产品对比</a>
+      <a href="#features" data-open-panel="solutions">方案对比</a>
+      <a href="#features" data-open-panel="admin">管理员后台</a>
+      <p>按 ESC 关闭菜单</p>
+    </div>
+
+    <main>
+      <section class="hero parallax" id="hero">
+        <div class="hero-media" aria-hidden="true">
+          <div class="device-stage">
+            <div class="device-panel panel-a"></div>
+            <div class="device-panel panel-b"></div>
+            <div class="device-panel panel-c"></div>
+          </div>
+        </div>
+        <div class="hero-content">
+          <p class="eyebrow">全线产品参数 · 方案对比 · 规则推荐</p>
+          <h1>雷石·雷客全产品对比平台</h1>
+          <p class="hero-copy">
+            面向销售团队与渠道伙伴，集中呈现 VOD 商用线、家用娱乐线、服务器、云端服务和收银管理产品，用真实参数快速完成选型判断。
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#features" data-open-panel="advisor">AI 推荐</a>
+            <a class="ghost-button" href="#features" data-open-panel="compare">产品对比</a>
+          </div>
+        </div>
+        <div class="hero-stats" aria-label="平台数据概览">
+          <article>
+            <strong id="statProducts">0</strong>
+            <span>款产品</span>
+          </article>
+          <article>
+            <strong id="statLines">0</strong>
+            <span>业务线</span>
+          </article>
+          <article>
+            <strong id="statPriced">0</strong>
+            <span>已给价格</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="logo-ribbon" aria-label="产品类型">
+        <div class="ticker" id="seriesTicker"></div>
+      </section>
+
+      <section class="section feature-switcher" id="features">
+        <div class="feature-switcher-head">
+          <div>
+            <p class="eyebrow">Work Console</p>
+            <h2>选择工作页面</h2>
+          </div>
+          <p>
+            AI 推荐、产品对比、方案对比和管理员后台可切换展示。缺失价格或参数统一显示“未提供”，不补造数据。
+          </p>
+        </div>
+        <div class="feature-tabs admin-tabs" role="tablist" aria-label="功能页面">
+          <button class="feature-tab active" type="button" data-panel-target="advisor" role="tab" aria-selected="true">AI 推荐</button>
+          <button class="feature-tab" type="button" data-panel-target="compare" role="tab" aria-selected="false">产品对比</button>
+          <button class="feature-tab" type="button" data-panel-target="solutions" role="tab" aria-selected="false">方案对比</button>
+          <button class="feature-tab" type="button" data-panel-target="admin" role="tab" aria-selected="false">管理员</button>
+        </div>
+      </section>
+
+      <section class="section advisor-band feature-panel active" id="advisor" data-panel="advisor">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">AI Advisor</p>
+            <h2>智能推荐模拟器</h2>
+          </div>
+          <button class="ghost-button small" id="clearAdvisor">清空对话</button>
+        </div>
+        <div class="advisor-layout">
+          <aside class="quick-panel">
+            <label>
+              场景类型
+              <select id="scenarioSelect">
+                <option>量贩KTV</option>
+                <option>酒吧/小包厢</option>
+                <option>家用客厅K歌</option>
+                <option>户外便携</option>
+                <option>海外项目</option>
+              </select>
+            </label>
+            <label>
+              预算范围
+              <select id="budgetSelect">
+                <option>5000以内</option>
+                <option>1万以内</option>
+                <option>5万以内</option>
+                <option>50万以内</option>
+                <option>预算灵活</option>
+              </select>
+            </label>
+            <label>
+              房间数量
+              <input id="roomInput" type="number" value="20" min="0" />
+            </label>
+            <label>
+              需求偏好
+              <select id="preferenceSelect">
+                <option>高端旗舰</option>
+                <option>性价比</option>
+                <option>快速部署</option>
+                <option>AI互动</option>
+                <option>便携移动</option>
+              </select>
+            </label>
+            <button class="primary-button full" id="fillPrompt">将条件填入对话</button>
+          </aside>
+          <section class="chat-panel">
+            <div class="chat-log" id="chatLog">
+              <div class="message assistant">
+                <strong>产品顾问</strong>
+                <p>描述客户场景、预算和房间数量，我会基于当前参数表给出推荐。未提供价格/参数的项目会明确标注。</p>
+              </div>
+            </div>
+            <form class="chat-form" id="chatForm">
+              <textarea id="advisorInput" rows="3" placeholder="例如：我有一家30间包厢的量贩KTV，预算50万，需要全套解决方案"></textarea>
+              <button class="primary-button" type="submit">发送</button>
+            </form>
+            <button class="ghost-button export" id="exportQuote" disabled>导出方案报价单</button>
+          </section>
+        </div>
+      </section>
+
+      <section class="section feature-band feature-panel" id="compare" data-panel="compare">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Product Compare</p>
+            <h2>产品对比</h2>
+          </div>
+          <button class="primary-button small" id="startCompare">开始对比</button>
+        </div>
+        <div class="section-head compact-head">
+          <div>
+            <p class="eyebrow">Product Matrix</p>
+            <h3>选择需要对比的产品</h3>
+          </div>
+          <div class="search-wrap">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="搜索名称 / 类型 / 功能" />
+          </div>
+        </div>
+        <div class="filter-row" id="lineFilters"></div>
+        <div class="filter-row compact" id="seriesFilters"></div>
+        <div class="compare-helper">
+          <span id="selectedCount">已选择 0 款</span>
+          <span>选择 2-4 款产品，差异字段自动高亮。</span>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+        <div class="comparison-shell compare-result" id="comparisonShell">
+          <div class="empty-state">在产品卡片中勾选产品后，点击“开始对比”。</div>
+        </div>
+      </section>
+
+      <section class="section feature-panel" id="solutions" data-panel="solutions">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Solution Stack</p>
+            <h2>方案对比</h2>
+          </div>
+          <button class="primary-button small" id="compareSolutions">对比方案</button>
+        </div>
+        <div class="preset-row" id="presetRow"></div>
+        <div class="solution-builder">
+          <article class="solution-column">
+            <div class="solution-title">
+              <span>方案 A</span>
+              <button class="ghost-button tiny" data-clear-solution="A">清空</button>
+            </div>
+            <div class="picker-list" id="solutionA"></div>
+          </article>
+          <article class="solution-column">
+            <div class="solution-title">
+              <span>方案 B</span>
+              <button class="ghost-button tiny" data-clear-solution="B">清空</button>
+            </div>
+            <div class="picker-list" id="solutionB"></div>
+          </article>
+        </div>
+        <div class="comparison-shell" id="solutionCompareShell">
+          <div class="empty-state">使用预设方案或手动勾选产品，生成并排对比。</div>
+        </div>
+      </section>
+
+      <section class="section feature-band feature-panel" id="admin" data-panel="admin">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Admin Console</p>
+            <h2>管理员后台</h2>
+          </div>
+          <div class="admin-actions">
+            <span class="admin-status" id="adminStatus">未登录</span>
+            <button class="ghost-button small" id="adminLogout" hidden>退出登录</button>
+          </div>
+        </div>
+
+        <div class="admin-layout">
+          <section class="admin-card" id="adminLoginCard">
+            <div class="admin-card-head">
+              <div>
+                <p class="eyebrow">Login</p>
+                <h3>管理员登录</h3>
+              </div>
+              <p>登录后可上传产品并执行上架/下架。</p>
+            </div>
+            <form class="admin-form" id="adminLoginForm">
+              <label>
+                管理员账号
+                <input id="adminUsername" name="username" type="text" placeholder="请输入管理员账号" required />
+              </label>
+              <label>
+                管理员密码
+                <input id="adminPassword" name="password" type="password" placeholder="请输入管理员密码" required />
+              </label>
+              <button class="primary-button" type="submit">登录后台</button>
+            </form>
+          </section>
+
+          <section class="admin-card" id="adminPanel" hidden>
+            <div class="admin-card-head">
+              <div>
+                <p class="eyebrow">Publish</p>
+                <h3>上传新产品</h3>
+              </div>
+              <p>必填：产品名称、产品类型、业务线。选填：产品图片、硬件参数、软件功能、价格。</p>
+            </div>
+            <form class="admin-form" id="productForm" enctype="multipart/form-data">
+              <div class="admin-grid">
+                <label>
+                  产品名称
+                  <input name="产品名称" type="text" required />
+                </label>
+                <label>
+                  产品类型
+                  <input name="产品类型" type="text" required />
+                </label>
+                <label>
+                  业务线
+                  <input name="业务线" type="text" required />
+                </label>
+                <label>
+                  价格
+                  <input name="价格" type="number" min="0" step="1" placeholder="选填" />
+                </label>
+              </div>
+              <label>
+                产品图片
+                <input name="产品图片" type="file" accept="image/*" />
+              </label>
+              <label>
+                硬件参数
+                <textarea name="硬件参数" rows="3" placeholder="选填，可填写 CPU、内存、存储、接口等"></textarea>
+              </label>
+              <label>
+                软件功能
+                <textarea name="软件功能" rows="3" placeholder="选填，可填写系统能力、AI功能、软件版本等"></textarea>
+              </label>
+              <button class="primary-button" type="submit">上传并上架</button>
+            </form>
+          </section>
+        </div>
+
+        <section class="admin-card admin-table-card">
+          <div class="admin-card-head">
+            <div>
+              <p class="eyebrow">Inventory</p>
+              <h3>产品上下架管理</h3>
+            </div>
+            <p>用户界面仅展示“上架”产品。管理员可在此切换状态。</p>
+          </div>
+          <div class="comparison-shell">
+            <table class="comparison-table admin-table">
+              <thead>
+                <tr>
+                  <th>产品名称</th>
+                  <th>产品类型</th>
+                  <th>业务线</th>
+                  <th>价格</th>
+                  <th>状态</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductTable">
+                <tr>
+                  <td colspan="6" class="empty-state">加载中...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
